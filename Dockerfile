@@ -1,8 +1,10 @@
 FROM ghcr.io/astral-sh/uv:0.14.0-trixie-slim
 
+ARG DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
-    && apt-get install --yes --no-install-recommends ffmpeg \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get install --yes --no-install-recommends npm ffmpeg \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install -g deno
 
 RUN /usr/sbin/useradd --create-home --shell /bin/bash --user-group python
 USER python

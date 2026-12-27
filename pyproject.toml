@@ -14,6 +14,7 @@ dependencies = [
     "requests>=2.32,<3",
     "waitress>=3.0.2",
     "yt-dlp>=2026.8.12",
+    "yt-dlp-ejs>=0.9.0",
 ]
 
 [project.scripts]
