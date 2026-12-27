@@ -218,12 +218,8 @@ def test_successful_download_is_tagged_and_moved(
     tags_by_description = {frame.desc: frame.text for frame in custom_tags}
     assert tags_by_description["MusicBrainz Album Id"] == [RELEASE_ID]
     assert tags_by_description["MusicBrainz Artist Id"] == ["track-artist-id"]
-    assert tags_by_description["MusicBrainz Album Artist Id"] == [
-        "release-artist-id"
-    ]
-    assert tags_by_description["MusicBrainz Release Group Id"] == [
-        "release-group-id"
-    ]
+    assert tags_by_description["MusicBrainz Album Artist Id"] == ["release-artist-id"]
+    assert tags_by_description["MusicBrainz Release Group Id"] == ["release-group-id"]
     assert tags_by_description["originalyear"] == ["1999"]
     raw_id3 = ID3(output, translate=False)
     assert "TORY" not in raw_id3
@@ -235,9 +231,7 @@ def test_successful_download_is_tagged_and_moved(
     ]
     assert [frame.data for frame in recording_ids] == [b"recording-id"]
     assert "MusicBrainz Track Id" not in tags_by_description
-    covers = [
-        frame for frame in ID3(output).getall("APIC") if isinstance(frame, APIC)
-    ]
+    covers = [frame for frame in ID3(output).getall("APIC") if isinstance(frame, APIC)]
     assert len(covers) == 1
     assert covers[0].type == PictureType.COVER_FRONT
     assert covers[0].mime == "image/jpeg"

@@ -65,9 +65,7 @@ def _write_tags(
     id3.delall("TXXX:MusicBrainz Track Id")
     id3.delall("UFID:http://musicbrainz.org")
     if track.recording_id:
-        id3.add(
-            UFID(owner="http://musicbrainz.org", data=track.recording_id.encode())
-        )
+        id3.add(UFID(owner="http://musicbrainz.org", data=track.recording_id.encode()))
     id3.delall("APIC")
     if cover_art:
         id3.add(

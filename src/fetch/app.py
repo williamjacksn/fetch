@@ -135,9 +135,7 @@ def process_album(
             state="complete",
             current=len(release.tracks),
             total=len(release.tracks),
-            result=(
-                f"Saved {len(release.tracks)} tracks to {album_dir}{cover_note}"
-            ),
+            result=(f"Saved {len(release.tracks)} tracks to {album_dir}{cover_note}"),
         )
     except (MetadataError, DownloadError, ValueError, FileExistsError, OSError) as exc:
         store.update(job_id, state="failed", error=str(exc))

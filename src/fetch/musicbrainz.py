@@ -153,9 +153,7 @@ class MusicBrainzClient:
         )
 
     def get_cover_art(self, release: Release) -> CoverArt | None:
-        urls = [
-            f"https://coverartarchive.org/release/{release.release_id}/front-500"
-        ]
+        urls = [f"https://coverartarchive.org/release/{release.release_id}/front-500"]
         if release.release_group_id:
             urls.append(
                 "https://coverartarchive.org/release-group/"
