@@ -1,4 +1,4 @@
-FROM ghcr.io/astral-sh/uv:0.12.7-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.14.0-trixie-slim
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ffmpeg \
